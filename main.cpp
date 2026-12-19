@@ -3,6 +3,7 @@
 #include <cctype>
 #include <string>
 #include "Board.h"
+#include "console.h"
 
 int main()
 {
@@ -14,7 +15,7 @@ int main()
 
     while (!board.check_win())
     {
-        system("cls");
+        clear_screen();
         board.print_board();
 
         do
@@ -37,21 +38,21 @@ int main()
                     }
                     else
                     {
-                        system("cls");
+                        clear_screen();
                         board.print_board();
                         std::cout << "\nyou can't slide any number that way, try again pls\n";
                     }
                 }
                 else
                 {
-                    system("cls");
+                    clear_screen();
                     board.print_board();
                     board.invalid_input();
                 }
             }
             else
             {
-                system("cls");
+                clear_screen();
                 board.print_board();
                 std::cout << "\nNo input entered.\n";
             }
@@ -61,7 +62,7 @@ int main()
     auto end = std::chrono::steady_clock::now();
     auto elapsed = std::chrono::duration_cast<std::chrono::seconds>(end - start).count();
 
-    system("cls");
+    clear_screen();
     std::cout << "congrats! you win!\n";
     if (elapsed >= 60)
     {
@@ -71,5 +72,5 @@ int main()
     {
         std::cout << "it took you just " << elapsed % 60 << " seconds\n";
     }
-    system("pause");
+    pause_screen(false);
 }
