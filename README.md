@@ -43,7 +43,7 @@ Requires a C++17 compiler.
 **g++:**
 
 ```
-g++ -O2 main.cpp Board.cpp -o puzzle
+g++ -std=c++17 -O2 main.cpp Board.cpp -o puzzle
 ```
 
 Then run `puzzle.exe` on Windows or `./puzzle` on Linux and macOS.
